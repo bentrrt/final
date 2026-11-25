@@ -3,7 +3,7 @@ extends Node2D
 const GridMath = preload("res://scripts/grid_math.gd")
 const PromptGenerator = preload("res://scripts/prompt_generator.gd")
 const FleetPlacer = preload("res://scripts/fleet_placer.gd")
-const BattleshipBoard = preload("res://scripts/battleship_board.gd")
+const BattleshipBoardScene = preload("res://Scenes/battleship_board.tscn")
 const BattleshipHudScene = preload("res://Scenes/battleship_hud.tscn")
 const TtsService = preload("res://scripts/tts_service.gd")
 const BattleshipProgressScript = preload("res://scripts/battleship_progress.gd")
@@ -39,11 +39,15 @@ func _ready() -> void:
 		push_error("Could not load level '%s'." % level_id)
 		return
 
-	board = BattleshipBoard.new()
-	board.board_origin = board_origin
-	board.board_pixel_size = board_pixel_size
+	board = get_node_or_null("BattleshipBoard")
+	if board == null:
+		board = BattleshipBoardScene.instantiate()
+		board.position = board_origin
+		board.size = Vector2(board_pixel_size, board_pixel_size)
+		add_child(board)
+	board_origin = board.position
+	board_pixel_size = board.size.x
 	board.cell_clicked.connect(_on_cell_clicked)
-	add_child(board)
 
 	tts = TtsService.new()
 	add_child(tts)

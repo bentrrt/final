@@ -1,0 +1,414 @@
+[gd_scene format=3 uid="uid://ba8d6dyv72k2h"]
+
+[ext_resource type="Script" uid="uid://dpfvisyna8paw" path="res://scripts/battleship_board.gd" id="1_board"]
+[ext_resource type="PackedScene" uid="uid://uc0b7bom531t" path="res://Scenes/battleship_cell.tscn" id="2_cell"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.92, 1, 0.42)
+
+[node name="BattleshipBoard" type="Control" unique_id=1608264199]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 960.0
+offset_bottom = 960.0
+mouse_filter = 2
+script = ExtResource("1_board")
+
+[node name="Background" type="ColorRect" parent="." unique_id=902034594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.1, 0.18, 0.2)
+
+[node name="Grid" type="GridContainer" parent="." unique_id=373479409]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 8
+
+[node name="Cell_0_7" parent="Grid" unique_id=787247900 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_7" parent="Grid" unique_id=1801247241 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_7" parent="Grid" unique_id=1931481094 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_7" parent="Grid" unique_id=1441402001 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_7" parent="Grid" unique_id=1539383046 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_7" parent="Grid" unique_id=1246384097 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_7" parent="Grid" unique_id=1971739044 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_7" parent="Grid" unique_id=692378095 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_0_6" parent="Grid" unique_id=1076647343 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_6" parent="Grid" unique_id=765102745 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_6" parent="Grid" unique_id=406767523 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_6" parent="Grid" unique_id=1519899666 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_6" parent="Grid" unique_id=1850520603 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_6" parent="Grid" unique_id=1219389695 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_6" parent="Grid" unique_id=2107147871 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_6" parent="Grid" unique_id=8724639 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_0_5" parent="Grid" unique_id=432154940 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_5" parent="Grid" unique_id=1225619168 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_5" parent="Grid" unique_id=1884006568 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_5" parent="Grid" unique_id=1871096935 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_5" parent="Grid" unique_id=1306389747 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_5" parent="Grid" unique_id=1283001909 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_5" parent="Grid" unique_id=1558937319 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_5" parent="Grid" unique_id=1653271322 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_0_4" parent="Grid" unique_id=2049958073 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_4" parent="Grid" unique_id=847797941 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_4" parent="Grid" unique_id=1198988497 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_4" parent="Grid" unique_id=789393304 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_4" parent="Grid" unique_id=815579008 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_4" parent="Grid" unique_id=2090100736 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_4" parent="Grid" unique_id=1014405846 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_4" parent="Grid" unique_id=988272271 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_0_3" parent="Grid" unique_id=723357917 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_3" parent="Grid" unique_id=1045238619 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_3" parent="Grid" unique_id=728983242 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_3" parent="Grid" unique_id=199316614 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_3" parent="Grid" unique_id=1005744168 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_3" parent="Grid" unique_id=136167066 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_3" parent="Grid" unique_id=8089874 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_3" parent="Grid" unique_id=11129828 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_0_2" parent="Grid" unique_id=551387771 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_2" parent="Grid" unique_id=683544559 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_2" parent="Grid" unique_id=133140033 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_2" parent="Grid" unique_id=735897348 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_2" parent="Grid" unique_id=701003492 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_2" parent="Grid" unique_id=154979644 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_2" parent="Grid" unique_id=1006054700 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_2" parent="Grid" unique_id=1265987976 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_0_1" parent="Grid" unique_id=1446626548 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_1" parent="Grid" unique_id=451590790 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_1" parent="Grid" unique_id=300674577 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_1" parent="Grid" unique_id=1594998992 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_1" parent="Grid" unique_id=2041202508 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_1" parent="Grid" unique_id=1608642215 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_1" parent="Grid" unique_id=787552649 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_1" parent="Grid" unique_id=892673561 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_0_0" parent="Grid" unique_id=100868716 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_1_0" parent="Grid" unique_id=1246428262 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_2_0" parent="Grid" unique_id=836841381 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_3_0" parent="Grid" unique_id=1581327026 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_4_0" parent="Grid" unique_id=403833540 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_5_0" parent="Grid" unique_id=850549151 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_6_0" parent="Grid" unique_id=977549222 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Cell_7_0" parent="Grid" unique_id=379105598 instance=ExtResource("2_cell")]
+layout_mode = 2
+
+[node name="Frame" type="Panel" parent="." unique_id=1222357794]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_frame")
+
+[node name="Landmarks" type="Control" parent="." unique_id=575644479]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColumnLabels" type="HBoxContainer" parent="." unique_id=1856466552]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 6.0
+offset_bottom = 34.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Label_0" type="Label" parent="ColumnLabels" unique_id=1160344363]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="Label_1" type="Label" parent="ColumnLabels" unique_id=854593914]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="Label_2" type="Label" parent="ColumnLabels" unique_id=306860103]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="Label_3" type="Label" parent="ColumnLabels" unique_id=770958096]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="Label_4" type="Label" parent="ColumnLabels" unique_id=363711065]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="Label_5" type="Label" parent="ColumnLabels" unique_id=1026521098]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="Label_6" type="Label" parent="ColumnLabels" unique_id=15387217]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="Label_7" type="Label" parent="ColumnLabels" unique_id=1626998894]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+
+[node name="RowLabels" type="VBoxContainer" parent="." unique_id=1806755297]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_right = -6.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Label_0" type="Label" parent="RowLabels" unique_id=245410809]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_1" type="Label" parent="RowLabels" unique_id=1009919727]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_2" type="Label" parent="RowLabels" unique_id=1243011642]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_3" type="Label" parent="RowLabels" unique_id=1640525320]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_4" type="Label" parent="RowLabels" unique_id=1469554133]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_5" type="Label" parent="RowLabels" unique_id=1436762871]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_6" type="Label" parent="RowLabels" unique_id=1044098079]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label_7" type="Label" parent="RowLabels" unique_id=496794690]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+theme_override_font_sizes/font_size = 18
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
