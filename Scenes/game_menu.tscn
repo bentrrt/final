@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://brpao3dfynha8"]
+
+[ext_resource type="Script" uid="uid://dur4q46gvsjaw" path="res://Scenes/game_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.08, 0.1, 0.16, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.85, 0.72, 0.35, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.18, 0.24, 0.34, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.65, 0.72, 0.82, 0.7)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="GameMenu" type="Control" unique_id=1650056329]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=453410105]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.12, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1656524597]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center" unique_id=1416810830]
+custom_minimum_size = Vector2(860, 760)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel" unique_id=1759714593]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 36
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin" unique_id=2052420285]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1820474454]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.55, 1)
+theme_override_font_sizes/font_size = 48
+text = "English Expedition"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1948974117]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.86, 0.96, 1)
+theme_override_font_sizes/font_size = 20
+text = "Choose a game and level"
+horizontal_alignment = 1
+
+[node name="SpacerTop" type="Control" parent="Center/Panel/Margin/VBox" unique_id=472887695]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="FishingSection" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1584561306]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 28
+text = "Fishing Minigame"
+
+[node name="FishingButton" type="Button" parent="Center/Panel/Margin/VBox" unique_id=836913086]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Play Fishing"
+
+[node name="BattleshipSection" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1254592402]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 28
+text = "Pirate Listening"
+
+[node name="BattleshipL1Button" type="Button" parent="Center/Panel/Margin/VBox" unique_id=2086178394]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Level 1: Where is it?"
+
+[node name="TrainSection" type="Label" parent="Center/Panel/Margin/VBox" unique_id=257660037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.45, 1)
+theme_override_font_sizes/font_size = 28
+text = "Sentence Express"
+
+[node name="TrainLevels" type="HBoxContainer" parent="Center/Panel/Margin/VBox" unique_id=595129196]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TrainL1Button" type="Button" parent="Center/Panel/Margin/VBox/TrainLevels" unique_id=2084190959]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Level 1"
+
+[node name="TrainL2Button" type="Button" parent="Center/Panel/Margin/VBox/TrainLevels" unique_id=907971078]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Level 2"
+
+[node name="TrainL3Button" type="Button" parent="Center/Panel/Margin/VBox/TrainLevels" unique_id=986762376]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+text = "Level 3"
+
+[node name="SpacerBottom" type="Control" parent="Center/Panel/Margin/VBox" unique_id=443717538]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HintLabel" type="Label" parent="Center/Panel/Margin/VBox" unique_id=582106245]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.72, 0.82, 1)
+theme_override_font_sizes/font_size = 14
+text = "Progress save: coming later"
+horizontal_alignment = 1
