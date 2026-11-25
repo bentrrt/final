@@ -1,13 +1,16 @@
-extends Node2D
+extends Control
 
 signal cell_clicked(cell: Vector2i)
 
 const GridMath = preload("res://scripts/grid_math.gd")
+const LandmarkScene = preload("res://Scenes/battleship_landmark.tscn")
 const COLUMN_LABELS := "ABCDEFGHIJ"
+const MAX_CELLS := 8
+const NOMINAL_CELL_SIZE := 120.0
 
-@export var board_origin := Vector2(500, 80)
-@export var board_pixel_size := 960.0
 @export var input_enabled := true
+@export var light_cell_color := Color(1.0, 1.0, 1.0, 0.035)
+@export var dark_cell_color := Color(0.0, 0.0, 0.0, 0.0)
 
 var cells := 6
 var landmarks: Array = []
@@ -15,11 +18,37 @@ var blocked: Dictionary = {}
 var hit_cells: Dictionary = {}
 var miss_cells: Dictionary = {}
 var sunk_ships: Array = []
+var sunk_colors: Dictionary = {}
 var hover_cell := Vector2i(-999, -999)
+
+var cell_views: Array[CellView] = []
+var views_by_cell: Dictionary = {}
+
+@onready var grid: GridContainer = $Grid
+@onready var landmark_layer: Control = $Landmarks
+@onready var column_labels: HBoxContainer = $ColumnLabels
+@onready var row_labels: VBoxContainer = $RowLabels
+
+
+class CellView:
+	var node: Panel
+	var cell: Vector2i
+	var base: ColorRect
+	var blocked: ColorRect
+	var hover: ColorRect
+	var hit: Control
+	var miss: Control
+	var sunk: Panel
+	var cross: Label
 
 
 func _ready() -> void:
 	set_process_unhandled_input(true)
+	_build_cell_views()
+	_apply_layout()
+	_rebuild_landmarks()
+	_refresh_marks()
+	resized.connect(_place_landmarks)
 
 
 func configure(p_cells: int, p_landmarks: Array, p_blocked: Dictionary) -> void:
@@ -29,30 +58,37 @@ func configure(p_cells: int, p_landmarks: Array, p_blocked: Dictionary) -> void:
 	hit_cells.clear()
 	miss_cells.clear()
 	sunk_ships.clear()
+	sunk_colors.clear()
 	hover_cell = Vector2i(-999, -999)
-	queue_redraw()
+	if is_node_ready():
+		_apply_layout()
+		_rebuild_landmarks()
+		_refresh_marks()
 
 
 func reset_marks() -> void:
 	hit_cells.clear()
 	miss_cells.clear()
 	sunk_ships.clear()
-	queue_redraw()
+	sunk_colors.clear()
+	_refresh_marks()
 
 
 func mark_hit(cell: Vector2i) -> void:
 	hit_cells[cell] = true
-	queue_redraw()
+	_refresh_marks()
 
 
 func mark_miss(cell: Vector2i) -> void:
 	miss_cells[cell] = true
-	queue_redraw()
+	_refresh_marks()
 
 
 func mark_sunk(ship_cells: Array, color: Color) -> void:
 	sunk_ships.append({"cells": ship_cells, "color": color})
-	queue_redraw()
+	for cell in ship_cells:
+		sunk_colors[cell] = color
+	_refresh_marks()
 
 
 func set_input_enabled(enabled: bool) -> void:
@@ -60,21 +96,21 @@ func set_input_enabled(enabled: bool) -> void:
 
 
 func board_rect() -> Rect2:
-	return Rect2(board_origin, Vector2(board_pixel_size, board_pixel_size))
+	return Rect2(Vector2.ZERO, size)
 
 
 func cell_size() -> float:
-	return board_pixel_size / float(cells)
+	return size.x / float(cells)
 
 
 func cell_top_left(cell: Vector2i) -> Vector2:
-	var size := cell_size()
+	var s := cell_size()
 	var top_row := cells - 1 - cell.y
-	return board_origin + Vector2(float(cell.x) * size, float(top_row) * size)
+	return Vector2(float(cell.x) * s, float(top_row) * s)
 
 
 func world_to_cell(world_position: Vector2) -> Vector2i:
-	return GridMath.world_to_cell(world_position, board_origin, board_pixel_size, cells)
+	return GridMath.world_to_cell(world_position, global_position, size.x, cells)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -82,7 +118,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var hovered := world_to_cell(get_global_mouse_position())
 		if hovered != hover_cell:
 			hover_cell = hovered
-			queue_redraw()
+			_refresh_marks()
 		return
 
 	if event is InputEventMouseButton:
@@ -99,89 +135,118 @@ func _unhandled_input(event: InputEvent) -> void:
 		cell_clicked.emit(clicked)
 
 
-func _draw() -> void:
-	if cells <= 0:
+func _build_cell_views() -> void:
+	cell_views.clear()
+	views_by_cell.clear()
+	for index in grid.get_child_count():
+		var node := grid.get_child(index) as Panel
+		if node == null:
+			continue
+		var top_row := floori(float(index) / float(MAX_CELLS))
+		var view := CellView.new()
+		view.node = node
+		view.cell = Vector2i(index % MAX_CELLS, MAX_CELLS - 1 - top_row)
+		view.base = node.get_node("Base")
+		view.blocked = node.get_node("Blocked")
+		view.hover = node.get_node("Hover")
+		view.hit = node.get_node("Hit")
+		view.miss = node.get_node("Miss")
+		view.sunk = node.get_node("Sunk")
+		view.cross = node.get_node("Hit/Cross")
+		cell_views.append(view)
+		views_by_cell[view.cell] = view
+
+
+func _apply_layout() -> void:
+	if cell_views.is_empty():
 		return
 
-	var size := cell_size()
-	var rect := board_rect()
-	var font: Font = ThemeDB.fallback_font
-	var grid_color := Color(0.80, 0.92, 1.0, 0.42)
-	var label_color := Color(0.94, 0.98, 1.0, 0.95)
+	if cells <= 0:
+		return
+	if cells > MAX_CELLS:
+		push_warning("Board supports %d cells, requested %d." % [MAX_CELLS, cells])
+	grid.columns = clampi(cells, 1, MAX_CELLS)
 
-	draw_rect(rect, Color(0.02, 0.10, 0.18, 0.20), true)
-
-	for row in range(cells):
-		for column in range(cells):
-			var cell := Vector2i(column, row)
-			var cell_rect := Rect2(cell_top_left(cell), Vector2(size, size))
-			if (column + row) % 2 == 0:
-				draw_rect(cell_rect, Color(1.0, 1.0, 1.0, 0.035), true)
-			if blocked.has(cell):
-				draw_rect(cell_rect, Color(0.10, 0.30, 0.12, 0.28), true)
-			if hover_cell == cell and not blocked.has(cell):
-				draw_rect(cell_rect, Color(1.0, 0.94, 0.60, 0.16), true)
-
-	for index in range(cells + 1):
-		var x := board_origin.x + float(index) * size
-		draw_line(Vector2(x, board_origin.y), Vector2(x, board_origin.y + board_pixel_size), grid_color, 1.5)
-		var y := board_origin.y + float(index) * size
-		draw_line(Vector2(board_origin.x, y), Vector2(board_origin.x + board_pixel_size, y), grid_color, 1.5)
-
-	for column in range(cells):
-		var letter := COLUMN_LABELS.substr(column, 1)
-		draw_string(
-			font,
-			Vector2(board_origin.x + float(column) * size, board_origin.y + board_pixel_size + 24.0),
-			letter,
-			HORIZONTAL_ALIGNMENT_CENTER,
-			size,
-			18,
-			label_color
-		)
-
-	for row in range(cells):
-		var top_left := cell_top_left(Vector2i(0, row))
-		draw_string(
-			font,
-			Vector2(board_origin.x - 34.0, top_left.y + size * 0.5 + 6.0),
-			str(row + 1),
-			HORIZONTAL_ALIGNMENT_CENTER,
-			28.0,
-			18,
-			label_color
-		)
-
-	for landmark in landmarks:
-		var landmark_cell: Vector2i = landmark["cell"]
-		if not GridMath.in_bounds(landmark_cell, cells):
+	var s := size.x / float(maxi(cells, 1))
+	for view in cell_views:
+		var visible := GridMath.in_bounds(view.cell, cells)
+		view.node.visible = visible
+		if not visible:
 			continue
-		var center := GridMath.cell_center(landmark_cell, board_origin, board_pixel_size, cells)
-		var color: Color = landmark.get("color", Color("#ffd166"))
-		draw_arc(center, size * 0.36, 0.0, TAU, 40, color, 3.5, true)
-		_draw_centered_text(String(landmark["name"]), center + Vector2(0.0, -size * 0.31), 16, Color(1, 1, 1, 0.95))
+		var shaded := (view.cell.x + view.cell.y) % 2 == 0
+		view.base.color = light_cell_color if shaded else dark_cell_color
+		view.cross.add_theme_font_size_override("font_size", int(s * 0.23))
 
-	for cell in hit_cells.keys():
-		var center := GridMath.cell_center(cell, board_origin, board_pixel_size, cells)
-		draw_circle(center, size * 0.16, Color(1.0, 0.45, 0.10, 0.92))
-		draw_line(center + Vector2(-size * 0.10, -size * 0.10), center + Vector2(size * 0.10, size * 0.10), Color(1, 0.92, 0.6, 0.95), 3.0)
-		draw_line(center + Vector2(size * 0.10, -size * 0.10), center + Vector2(-size * 0.10, size * 0.10), Color(1, 0.92, 0.6, 0.95), 3.0)
+	for index in column_labels.get_child_count():
+		var label := column_labels.get_child(index) as Label
+		label.visible = index < cells
+		label.text = COLUMN_LABELS.substr(index, 1)
 
-	for cell in miss_cells.keys():
-		var center := GridMath.cell_center(cell, board_origin, board_pixel_size, cells)
-		draw_circle(center, size * 0.10, Color(0.86, 0.95, 1.0, 0.72))
-		draw_circle(center, size * 0.045, Color(0.04, 0.14, 0.24, 0.9))
+	for index in row_labels.get_child_count():
+		var label := row_labels.get_child(index) as Label
+		label.visible = index < cells
+		label.text = str(cells - index)
 
-	for sunk in sunk_ships:
-		var ship_color: Color = sunk["color"]
-		for cell in sunk["cells"]:
-			var cell_rect := Rect2(cell_top_left(cell), Vector2(size, size)).grow(-4.0)
-			draw_rect(cell_rect, ship_color, false, 3.0)
+	_place_landmarks()
 
 
-func _draw_centered_text(text: String, center: Vector2, font_size: int, color: Color) -> void:
-	var font: Font = ThemeDB.fallback_font
-	var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
-	var position := center - Vector2(text_size.x * 0.5, 0.0)
-	draw_string(font, position + Vector2(1.0, 1.0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color(0, 0, 0, 0.75))
-	draw_string(font, position, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+func _rebuild_landmarks() -> void:
+	if landmark_layer == null:
+		return
+	for child in landmark_layer.get_children():
+		landmark_layer.remove_child(child)
+		child.queue_free()
+	for landmark in landmarks:
+		var node := LandmarkScene.instantiate()
+		landmark_layer.add_child(node)
+		node.name = "Landmark_%s" % String(landmark.get("id", "cell"))
+		var label := node.get_node("Name") as Label
+		label.text = String(landmark.get("name", ""))
+		var ring := node.get_node("Ring") as Panel
+		var box: StyleBoxFlat = ring.get_theme_stylebox("panel").duplicate()
+		box.border_color = landmark.get("color", Color("#ffd166"))
+		ring.add_theme_stylebox_override("panel", box)
+	_place_landmarks()
+
+
+func _place_landmarks() -> void:
+	if landmark_layer == null or cells <= 0:
+		return
+	var s := size.x / float(cells)
+	var ring_scale := s / NOMINAL_CELL_SIZE
+	var index := 0
+	for landmark in landmarks:
+		var cell: Vector2i = landmark["cell"]
+		if index >= landmark_layer.get_child_count():
+			break
+		var node := landmark_layer.get_child(index) as Control
+		index += 1
+		if not GridMath.in_bounds(cell, cells):
+			node.visible = false
+			continue
+		node.visible = true
+		node.position = GridMath.cell_center(cell, Vector2.ZERO, size.x, cells)
+		var ring := node.get_node("Ring") as Panel
+		ring.scale = Vector2.ONE * ring_scale
+
+
+func _refresh_marks() -> void:
+	for view in cell_views:
+		if not view.node.visible:
+			continue
+		var cell := view.cell
+		var is_blocked := blocked.has(cell)
+		view.blocked.visible = is_blocked
+		view.hover.visible = hover_cell == cell and not is_blocked
+		view.hit.visible = hit_cells.has(cell)
+		view.miss.visible = miss_cells.has(cell)
+		var sunk_color: Color = sunk_colors.get(cell, Color.TRANSPARENT)
+		if sunk_color.a <= 0.0:
+			view.sunk.visible = false
+			continue
+		var current: StyleBoxFlat = view.sunk.get_theme_stylebox("panel")
+		if current.border_color != sunk_color:
+			var box: StyleBoxFlat = current.duplicate()
+			box.border_color = sunk_color
+			view.sunk.add_theme_stylebox_override("panel", box)
+		view.sunk.visible = true
