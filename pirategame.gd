@@ -4,7 +4,7 @@ const GridMath = preload("res://scripts/grid_math.gd")
 const PromptGenerator = preload("res://scripts/prompt_generator.gd")
 const FleetPlacer = preload("res://scripts/fleet_placer.gd")
 const BattleshipBoard = preload("res://scripts/battleship_board.gd")
-const BattleshipHud = preload("res://scripts/battleship_hud.gd")
+const BattleshipHudScene = preload("res://Scenes/battleship_hud.tscn")
 const TtsService = preload("res://scripts/tts_service.gd")
 const BattleshipProgressScript = preload("res://scripts/battleship_progress.gd")
 
@@ -55,8 +55,10 @@ func _ready() -> void:
 		add_child(progress)
 	last_fleet_signature = String(progress.get_last_fleet_signature())
 
-	hud = BattleshipHud.new()
-	add_child(hud)
+	hud = get_node_or_null("BattleshipHud")
+	if hud == null:
+		hud = BattleshipHudScene.instantiate()
+		add_child(hud)
 	hud.replay_pressed.connect(_on_replay)
 	hud.restart_pressed.connect(_on_restart)
 	hud.subtitle_toggled.connect(_on_subtitle_toggled)

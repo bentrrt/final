@@ -1,9 +1,10 @@
-[gd_scene format=3 uid="uid://3ggjq5fgkg1w"]
+[gd_scene load_steps=6 format=3 uid="uid://3ggjq5fgkg1w"]
 
 [ext_resource type="Script" uid="uid://dv8svgqfbg4wx" path="res://pirategame.gd" id="1_game"]
 [ext_resource type="PackedScene" uid="uid://ljl02gbdc052" path="res://pirategame.tscn" id="2_map"]
 [ext_resource type="Texture2D" uid="uid://ce0x5ik68dh8o" path="res://assets/kenney_pirate-pack/PNG/Default size/Ships/ship (4).png" id="3_player_hull"]
 [ext_resource type="Texture2D" uid="uid://ctfojk04wnl6t" path="res://assets/kenney_pirate-pack/PNG/Default size/Ships/ship (5).png" id="4_ally_hull"]
+[ext_resource type="PackedScene" path="res://Scenes/battleship_hud.tscn" id="5_hud"]
 
 [node name="BattleshipGame" type="Node2D" unique_id=444323178]
 script = ExtResource("1_game")
@@ -39,3 +40,5 @@ offset_bottom = 670.0
 theme_override_colors/font_color = Color(0.9, 0.96, 1, 1)
 theme_override_font_sizes/font_size = 18
 text = "Ally ship"
+
+[node name="BattleshipHud" parent="." instance=ExtResource("5_hud")]
