@@ -12,6 +12,7 @@ var unified_color := Color(0.85, 0.72, 0.35)
 var mistakes := 0
 var stars := 0
 var hints_used := 0
+var depart_sound: AudioStreamPlayer
 
 @onready var feedback: Label = $HUD/Feedback
 @onready var round_label: Label = $HUD/RoundLabel
@@ -36,6 +37,9 @@ var star_nodes: Array = []
 
 func _ready() -> void:
 	data = _load_json(DATA_PATH)
+	depart_sound = AudioStreamPlayer.new()
+	depart_sound.stream = load("res://assets/sounds/Depart_sound.mp3")
+	add_child(depart_sound)
 	depart_button.pressed.connect(_on_depart_pressed)
 	hint_button.pressed.connect(_show_tag_hints)
 	hint_dim.gui_input.connect(_on_hint_dim_input)
@@ -108,6 +112,8 @@ func _on_depart_pressed() -> void:
 		else:
 			train.mark_correct(unified_color)
 	if all_correct:
+		if depart_sound != null and depart_sound.stream != null:
+			depart_sound.play()
 		stars = min(stars + 1, 3)
 		if stars - 1 < star_nodes.size():
 			var star_node: TextureRect = star_nodes[stars - 1]
