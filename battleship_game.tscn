@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ctfojk04wnl6t" path="res://assets/kenney_pirate-pack/PNG/Default size/Ships/ship (5).png" id="4_ally_hull"]
 [ext_resource type="PackedScene" path="res://Scenes/battleship_hud.tscn" id="5_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/battleship_board.tscn" id="6_board"]
-
+[ext_resource type="AudioStream" uid="uid://qdl4yb0bl16i" path="res://assets/sounds/pirate_listening_bgm.mp3" id="7_bgm"]
 [node name="BattleshipGame" type="Node2D" unique_id=444323178]
 script = ExtResource("1_game")
 
@@ -49,3 +49,7 @@ offset_right = 1460.0
 offset_bottom = 1040.0
 
 [node name="BattleshipHud" parent="." unique_id=1804574814 instance=ExtResource("5_hud")]
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=999999999]
+stream = ExtResource("7_bgm")
+autoplay = true

@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://brpao3dfynha8"]
 
 [ext_resource type="Script" uid="uid://dur4q46gvsjaw" path="res://Scenes/game_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cucampuqdso6p" path="res://assets/SpearFishing Assets Pack/Sprites/Chests-16x32.png" id="2_t3vxx"]
+[ext_resource type="Texture2D" uid="uid://cjr6sv8v3yyqj" path="res://assets/SpearFishing Assets Pack/Sprites/Clam - 16x16.png" id="3_2oiwv"]
+[ext_resource type="Texture2D" uid="uid://b1fdkjgv1nb47" path="res://assets/FishingWorld/Sunnyside_World_Assets/UI/rod alt.png" id="3_5a81j"]
+[ext_resource type="Texture2D" uid="uid://ccuvpv7vdunff" path="res://assets/kenney_pirate-pack/Spritesheet/shipsMiscellaneous_sheet.png" id="3_ekb2d"]
+[ext_resource type="Texture2D" uid="uid://b67tdvp6xtn16" path="res://assets/SpearFishing Assets Pack/Sprites/Fish1 - 16x16/Orange.png" id="4_fw0i3"]
+[ext_resource type="Texture2D" uid="uid://biccmkdgoo54x" path="res://assets/kenney_pirate-pack/PNG/Default size/Ship parts/cannon.png" id="5_6u3uv"]
+[ext_resource type="Texture2D" uid="uid://ciy2e053rk114" path="res://assets/Kooky - Pixel Train assets - v0.0.1/train_v18.png" id="6_2bm1k"]
+[ext_resource type="Texture2D" uid="uid://dpmsq6qco6a5g" path="res://assets/Kooky - Pixel Train assets - v0.0.1/carriage_v18_car1.png" id="7_68yqx"]
+[ext_resource type="Texture2D" uid="uid://b1hvmidcs2b1a" path="res://assets/Kooky - Pixel Train assets - v0.0.1/carriage_v18_car7.png" id="8_t3vxx"]
+[ext_resource type="Texture2D" uid="uid://cy01c3fpein0q" path="res://assets/Basic_GUI_Bundle/Icons/Icon_Small_WhiteOutline_Star.png" id="11_2oiwv"]
+[ext_resource type="Texture2D" uid="uid://cq55ql4gmx1qd" path="res://assets/Kooky - Pixel Train assets - v0.0.1/railtrack_v1.png" id="12_dpa6g"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.08, 0.1, 0.16, 0.95)
@@ -68,57 +79,85 @@ theme_override_constants/margin_bottom = 36
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="TitleLabel" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1820474454]
+[node name="TitleRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox" unique_id=1820474454]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.9, 0.55, 1)
-theme_override_font_sizes/font_size = 48
-text = "English Expedition"
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Chests16x32" type="Sprite2D" parent="Center/Panel/Margin/VBox/TitleRow" unique_id=1115503463]
+position = Vector2(39, 33)
+scale = Vector2(3.500001, 2.9210525)
+texture = ExtResource("2_t3vxx")
+region_enabled = true
+region_rect = Rect2(16, 6, 16, 19)
+
+[node name="Clam16x16" type="Sprite2D" parent="Center/Panel/Margin/VBox/TitleRow" unique_id=1467953714]
+position = Vector2(724, 32)
+scale = Vector2(3.8437505, 3.4500008)
+texture = ExtResource("3_2oiwv")
+region_enabled = true
+region_rect = Rect2(0, 17, 16, 15)
+
+[node name="TitleLabel" type="RichTextLabel" parent="Center/Panel/Margin/VBox/TitleRow" unique_id=1048161100]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.98, 0.9, 0.55, 1)
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[center][b][color=#f7e68a]English Expedition[/color][/b][/center]"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1948974117]
+[node name="SubtitleLabel" type="RichTextLabel" parent="Center/Panel/Margin/VBox" unique_id=1948974117]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.86, 0.96, 1)
-theme_override_font_sizes/font_size = 20
-text = "Choose a game and level"
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[center][i][color=#c7d8f5]Choose a game and level[/color][/i][/center]"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
 
 [node name="SpacerTop" type="Control" parent="Center/Panel/Margin/VBox" unique_id=472887695]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="FishingSection" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1584561306]
+[node name="FishingSection" type="RichTextLabel" parent="Center/Panel/Margin/VBox" unique_id=194986402]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.8, 0.45, 1)
-theme_override_font_sizes/font_size = 28
-text = "Fishing Minigame"
+bbcode_enabled = true
+text = "[b][color=#f2cc70]Word Fishing Minigame[/color][/b]"
+fit_content = true
+scroll_active = false
 
 [node name="FishingButton" type="Button" parent="Center/Panel/Margin/VBox" unique_id=836913086]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Play Fishing"
 
-[node name="BattleshipSection" type="Label" parent="Center/Panel/Margin/VBox" unique_id=1254592402]
+[node name="BattleshipSection" type="RichTextLabel" parent="Center/Panel/Margin/VBox" unique_id=1254592402]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.8, 0.45, 1)
-theme_override_font_sizes/font_size = 28
-text = "Pirate Listening"
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[b][color=#f2cc70]Pirate Listening[/color][/b]"
+fit_content = true
+scroll_active = false
 
 [node name="BattleshipL1Button" type="Button" parent="Center/Panel/Margin/VBox" unique_id=2086178394]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Level 1: Where is it?"
 
-[node name="TrainSection" type="Label" parent="Center/Panel/Margin/VBox" unique_id=257660037]
+[node name="TrainSection" type="RichTextLabel" parent="Center/Panel/Margin/VBox" unique_id=257660037]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.8, 0.45, 1)
-theme_override_font_sizes/font_size = 28
-text = "Sentence Express"
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[b][color=#f2cc70]Sentence Express[/color][/b]"
+fit_content = true
+scroll_active = false
 
 [node name="TrainLevels" type="HBoxContainer" parent="Center/Panel/Margin/VBox" unique_id=595129196]
 layout_mode = 2
@@ -129,7 +168,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Level 1"
 
@@ -138,7 +176,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Level 2"
 
@@ -147,7 +184,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_button")
 text = "Level 3"
 
@@ -155,9 +191,63 @@ text = "Level 3"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HintLabel" type="Label" parent="Center/Panel/Margin/VBox" unique_id=582106245]
+[node name="HintLabel" type="RichTextLabel" parent="Center/Panel/Margin/VBox" unique_id=582106245]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.62, 0.72, 0.82, 1)
-theme_override_font_sizes/font_size = 14
-text = "Progress save: coming later"
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "[center][i][color=#9db0c8]Progress save: coming later[/color][/i][/center]"
+fit_content = true
+scroll_active = false
 horizontal_alignment = 1
+
+[node name="ShipsMiscellaneousSheet" type="Sprite2D" parent="." unique_id=682683073]
+position = Vector2(792, 431.6287)
+rotation = 4.712389
+scale = Vector2(0.92153156, 1)
+texture = ExtResource("3_ekb2d")
+region_enabled = true
+region_rect = Rect2(67, 196, 67, 111)
+
+[node name="RodAlt" type="Sprite2D" parent="." unique_id=1331176789]
+position = Vector2(786, 310)
+scale = Vector2(2.5625, 2.7142856)
+texture = ExtResource("3_5a81j")
+
+[node name="Orange" type="Sprite2D" parent="." unique_id=262812022]
+position = Vector2(817, 316.00003)
+scale = Vector2(1.375, 1.3571428)
+texture = ExtResource("4_fw0i3")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(113, 49, 16, 14)
+
+[node name="Cannon" type="Sprite2D" parent="." unique_id=546857426]
+position = Vector2(804, 444)
+rotation = 1.5707964
+texture = ExtResource("5_6u3uv")
+
+[node name="TrainV18" type="Sprite2D" parent="." unique_id=642448017]
+position = Vector2(1227, 708)
+texture = ExtResource("6_2bm1k")
+
+[node name="CarriageV18Car1" type="Sprite2D" parent="TrainV18" unique_id=1392509213]
+position = Vector2(-253, 2)
+texture = ExtResource("7_68yqx")
+
+[node name="CarriageV18Car7" type="Sprite2D" parent="TrainV18" unique_id=1467901143]
+position = Vector2(-507, 2)
+texture = ExtResource("8_t3vxx")
+
+[node name="IconSmallWhiteOutlineStar" type="Sprite2D" parent="." unique_id=1349161907]
+position = Vector2(762, 542)
+scale = Vector2(0.26683939, 0.26344085)
+texture = ExtResource("11_2oiwv")
+
+[node name="Rail1" type="Sprite2D" parent="." unique_id=309968248]
+texture_repeat = 2
+position = Vector2(531, 741.00006)
+scale = Vector2(2.6312501, 6)
+texture = ExtResource("12_dpa6g")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 8)
