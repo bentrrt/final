@@ -3497,11 +3497,5 @@ zoom = Vector2(2, 2)
 [node name="CharacterBody2D" parent="." unique_id=606068340 instance=ExtResource("2_0xm2m")]
 position = Vector2(-269.20447, -213.69225)
 
-[node name="Node2D" parent="." unique_id=1875081230 instance=ExtResource("3_h2yge")]
-position = Vector2(-114.605896, -170.71503)
-
-[node name="Node2D2" parent="." unique_id=1430737896 instance=ExtResource("3_h2yge")]
-position = Vector2(-45.364834, -100.877075)
-
 [node name="Node2D3" parent="." unique_id=13800187 instance=ExtResource("3_h2yge")]
-position = Vector2(-35.814342, -202.35103)
+position = Vector2(-118.18733, -159.97073)
