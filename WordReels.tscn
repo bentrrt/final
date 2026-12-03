@@ -3463,7 +3463,7 @@ texture = ExtResource("1_ig7tw")
 [sub_resource type="TileSet" id="TileSet_h2yge"]
 sources/0 = SubResource("TileSetAtlasSource_h2yge")
 
-[node name="Main" type="Node2D" unique_id=1144399745]
+[node name="WordReels" type="Node2D" unique_id=1144399745]
 scale = Vector2(1.6753064, 1.6753064)
 
 [node name="Grass" type="TileMapLayer" parent="." unique_id=2121258827]
